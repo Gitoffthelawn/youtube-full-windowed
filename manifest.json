@@ -3,7 +3,7 @@
     "name": "YouTube Full Windowed",
     "short_name": "YFW",
     "description": "This extension adds the ability to toggle a full windowed mode in YouTube website",
-    "version": "1.1.1",
+    "version": "1.2.0",
     "icons": {
         "16": "icons/16.png",
         "64": "icons/64.png",
@@ -17,11 +17,22 @@
                 "*://*.youtube.com/*"
             ],
             "css": [
-                "assets/embed.css"  
+                "assets/embed.css"
             ],
             "js": [
                 "assets/embed.js"
             ]
         }
-    ]
+    ],
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "{c10b86a1-fefb-4929-a2b7-bdb2c8018da5}",
+            "strict_min_version": "140.0",
+            "data_collection_permissions": {
+                "required": [
+                    "none"
+                ]
+            }
+        }
+    }
 }
