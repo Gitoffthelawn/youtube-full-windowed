@@ -2,97 +2,65 @@ body.yfw {
     overflow: hidden !important;
 }
 
+/* YouTube names the player for view transitions, which traps it in its own
+   stacking context, below the rest of the page */
+body.yfw :has(#movie_player) {
+    view-transition-name: none !important;
+}
+
+/* Above the YouTube header (z-index 2020) */
 body.yfw #movie_player {
-    position: fixed!important;
-    z-index: 2100!important;
-    bottom: 0px!important;
-    right: 0px!important;
-    left: 0px!important;
-    top: 0px!important;
-}
-
-body.yfw .ytp-upnext {
-    /*z-index: 2200!important;*/
-    top: 0px;
-}
-
-body.yfw .ytp-cued-thumbnail-overlay-image{
-    display: none;
-}
-
-body.yfw .html5-video-container {
-    height: 100% !important;
+    position: fixed !important;
+    inset: 0 !important;
     width: 100% !important;
-}
-
-body.yfw .html5-video-container .html5-main-video {
     height: 100% !important;
-    width: 100% !important;
-    bottom: 0px !important;
-    right: 0px !important;
-    left: 0px !important;
-    top: 0px !important;
-    background: #000 !important;
-}
-
-body.yfw .ytp-tooltip {
-    top: auto !important;
-    bottom: 50px !important;
-}
-
-/*body.yfw .html5-video-player .ytp-chrome-bottom {
-    width: calc(100% - 24px) !important;
-}*/
-
-body.yfw .html5-video-player .ytp-chrome-bottom .ytp-size-button {
-    display: none !important;
-}
-
-body .ytp-full-windowed-button {
-    overflow: visible !important;
-    position: relative;
-}
-
-body .ytp-full-windowed-button:hover:after {
-    display: block;
-    opacity: 1;
-}
-
-body .ytp-full-windowed-button:after {
-    /*background-color: rgba(25, 25, 25, .89);*/
-    background-color: #191919;
-    transition: opacity .1 ease-in-out;
-    content: 'Full Windowed (w)';
-    transform: translateX(-50%);
-    bottom: calc(100% + 14px);
-    z-index: 5555555555;
-    border-radius: 2px;
-    position: absolute;
-    padding: 2px 9px 0;
-    line-height: 23px;
-    font-weight: 500;
-    white-space: pre;
-    display: none;
-    color: #eee;
-    opacity: 0;
-    left: 50%;
-    margin: 0;
-}
-
-body.yfw .ytp-full-windowed-button:after {
-    content: 'Exit Full Windowed (w)';
-    background-color: #191919;
+    z-index: 2100 !important;
+    border-radius: 0 !important;
+    background-color: #000 !important;
 }
 
 body.yfw .ytp-popup.ytp-contextmenu {
     z-index: 2101 !important;
 }
 
-/*body.yfw #player.ytd-watch {
-    box-sizing: border-box!important;
-    width: 100%!important;
-    height: calc((9/16)*100vw)!important;
-    max-height: calc(100vh - 185px)!important;
-    min-height: var(--flex854-mode-player-height)!important;
+/* Theater mode has no visible effect in full windowed mode */
+body.yfw #movie_player .ytp-size-button {
+    display: none !important;
 }
-*/
+
+#movie_player .ytp-full-windowed-button {
+    position: relative;
+    overflow: visible;
+}
+
+.ytp-full-windowed-button .yfw-icon {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2;
+}
+
+.ytp-full-windowed-button .yfw-tooltip {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 14px);
+    right: -48px; /* the button is next to the right edge: grow to the left */
+    padding: 0 10px;
+    border-radius: 12px;
+    background-color: rgba(0, 0, 0, .8);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 26px;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.ytp-full-windowed-button:hover .yfw-tooltip,
+.ytp-full-windowed-button:focus-visible .yfw-tooltip {
+    display: block;
+}
+
+/* Not useful in real fullscreen */
+#movie_player.ytp-fullscreen .ytp-full-windowed-button {
+    display: none !important;
+}
